@@ -2,7 +2,7 @@
 /**
  * Leitvia Child: loads the translations of the release zip in languages/ (a language pack in WP_LANG_DIR wins) and
  * the site styles in assets/css/site.css, the place to restyle existing patterns and block styles of Leitvia for one
- * site. Rules for that file: readme.txt, section Site styles.
+ * site, and every PHP file of includes/, the code of this site. Rules for those files: readme.txt, section Site styles.
  *
  * @package LeitviaChild
  */
@@ -45,3 +45,9 @@ function leitvia_child_editor_site_css(): void {
 	}
 }
 add_action( 'after_setup_theme', 'leitvia_child_editor_site_css' );
+
+// The code of this site: every PHP file of includes/, in the order of their names.
+$leitvia_child_files = glob( __DIR__ . '/includes/*.php' );
+foreach ( is_array( $leitvia_child_files ) ? $leitvia_child_files : array() as $leitvia_child_file ) {
+	require_once $leitvia_child_file;
+}

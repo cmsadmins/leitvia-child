@@ -1,9 +1,9 @@
 === Leitvia Child ===
 Contributors: contexlabs
 Requires at least: 7.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.0.4
+Stable tag: 1.0.7
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, one-column, block-patterns, style-variations, translation-ready
@@ -40,6 +40,8 @@ Before building a new pattern, restyle an existing one. assets/css/site.css is l
 * Motion only inside @media (prefers-reduced-motion: no-preference). Keep the focus ring of Leitvia visible and every text at a contrast of at least 4.5:1.
 * A rule every site would want belongs into Leitvia.
 
+Code of one site goes into includes/: Leitvia Child loads every PHP file there, in the order of their names. A feature every site would want belongs into a plugin or into Leitvia.
+
 == Installation ==
 
 1. Install and keep Leitvia installed; the child theme uses it as parent theme.
@@ -52,6 +54,15 @@ Before building a new pattern, restyle an existing one. assets/css/site.css is l
 WordPress keeps the global styles and the templates and template parts edited in the Site Editor per theme. With Leitvia Studio active, a switch from Leitvia to Leitvia Child, or back, copies them to the new theme when it has none of its own yet: global styles with the active token set, edited templates and edited template parts. The originals stay, so switching back finds them unchanged, and nothing the new theme already has is overwritten. Navigation menus belong to no theme and stay as they are. Without Leitvia Studio, WordPress starts the new theme with the files of the themes only.
 
 == Changelog ==
+
+= 1.0.7 =
+* Change: Version aligned with the release of Leitvia 1.2.76.
+
+= 1.0.6 =
+* Fix: The loader of includes/ follows the coding standards of WordPress.
+
+= 1.0.5 =
+* New: every PHP file of includes/ is loaded, the place for the code of one site.
 
 = 1.0.4 =
 * New: assets/css/site.css for the styles of one site. Leitvia Child loads it after the styles of Leitvia on the front end and in the editor, only once it holds a rule; the readme lists the rules under Site styles.
